@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! 🍈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LAYAR KUNCI PEMBUKA -->
+  <div id="lock-screen" class="lock-overlay">
+    <div class="lock-card">
+      <div class="lock-icon">🍈</div>
+      <span class="badge">Special For You</span>
+      <h1>Ada Pesan Buat Kamu</h1>
+      <p>Ini dibuat manual khusus buat seseorang yang perjalanannya uda bareng aku dimulai sejak kita masih kecil.</p>
+      <button id="unlock-btn" class="btn-primary pulse-btn">Buka Kejutan Ini ✨</button>
+    </div>
+  </div>
+
+  <!-- TOMBOL MUSIK MENGAMBANG -->
+  <button id="music-toggle" class="music-fab" title="Putar/Hentikan Musik">
+    <span id="music-icon">🔇</span>
+    <span id="music-label">Putar Nada</span>
+  </button>
+
+  <!-- KONTEN UTAMA WEB -->
+  <main id="main-content" class="container hidden">
+    
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <span class="badge">Jangan Lupa Nyalain Musiknya Yak! </span>
+      <h1>Selamat Ulang Tahun, <span class="highlight">Dika Naufal Al-Fiansyah</span>!</h1>
+      <p class="subtitle">
+        Aku yakin kamu pasti tau persis gimana kode di balik halaman ini bekerja. Tapi aku tetep bikin ini khusus buat nunjukin kalo aku punya usaha lebih di hari spesial kamu hehe><.
+      </p>
+    </header>
+
+    <!-- TAHAP 1: TIMELINE / LOG PERJALANAN -->
+    <section class="section">
+      <div class="section-header">
+        <h2>📍 Log Perjalanan Kita</h2>
+        <span class="step-counter" id="timeline-progress">Bab 1 dari 4</span>
+      </div>
+      <p class="section-desc">Selesaikan baca tiap bab dan klik tombol di bawah untuk membuka kelanjutannya.</p>
+
+      <div class="timeline-wrapper">
+        <!-- Bab 1 -->
+        <div class="timeline-card active" data-step="1">
+          <span class="era-tag">Bab 01 • Kecil – Kelas 2 SD</span>
+          <h3>Partner Main Setiap Hari</h3>
+          <p>Dulu kita tu bener bener berdua terus, tiap hari dan tiap saat main bareng, sebelum akhirnya kita sama sama pindah rumah dan sempet terpisah jarak.</p>
+          <button class="btn-next-step" onclick="unlockNextStep(2, this)">Lanjut ke Bab 02 ↓</button>
+        </div>
+
+        <!-- Bab 2 -->
+        <div class="timeline-card locked" data-step="2">
+          <span class="era-tag mebir-tag">Bab 02 • Awal Kuliah</span>
+          <h3>Pertemuan di Meja Biru (Mebir)</h3>
+          <p>Ga nyangka banget bisa satu kampus dan satu jurusan yang sama. Pertemuan pertama kita lagi di Mebir yang jadi titik awal cerita kita nyambung kembali.</p>
+          <button class="btn-next-step" onclick="unlockNextStep(3, this)">Lanjut ke Bab 03 ↓</button>
+        </div>
+
+        <!-- Bab 3 -->
+        <div class="timeline-card locked" data-step="3">
+          <span class="era-tag">Bab 03 • Semester 3 – Semester 6</span>
+          <h3>Sempet Satu Kelas, Sempet Jadi Asing lagi</h3>
+          <p>Kita pernah sekelas di semester 3, tapi dari semester 4 kita sempet kaya orang asing lagi. Untungnya di akhir semester 6, obrolan kecil kita mulai jalan lagi.</p>
+          <button class="btn-next-step" onclick="unlockNextStep(4, this)">Lanjut ke Bab Terakhir ↓</button>
+        </div>
+
+        <!-- Bab 4 -->
+        <div class="timeline-card locked" data-step="4">
+          <span class="era-tag">Bab 04 • Semester 7 (Sekarang)</span>
+          <h3>Tanpa Label, Punya Komitmen</h3>
+          <p>Ga ada tanggal jadian resmi sih, tapi kita sama sama tau posisi masing masing dan punya komitmen buat terus jalan bareng kaya sekarang.</p>
+          <button class="btn-next-step" onclick="unlockStage2(this)">Buka Pesan & Tes Ingatan 👇</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAHAP 2: KLARIFIKASI STATUS & KUIS (AWALNYA TERKUNCI) -->
+    <div id="stage-2-zone" class="locked-zone is-locked">
+      <div class="lock-notice">🔒 Selesaikan Bab 4 di atas untuk membuka bagian ini!</div>
+
+      <!-- KARTU KLARIFIKASI STATUS -->
+      <section class="section" style="margin-top: 0;">
+        <h2>💬 Tentang Kita</h2>
+        <p class="section-desc">Ketuk kartu di bawah ini untuk melihat isi hatinya.</p>
+        
+        <div class="flip-container" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card">
+            <div class="flip-front">
+              <span class="flip-hint">Ketuk untuk balik ↻</span>
+              <h3>dibilang pacaran ngga, dibilang hts juga ngga, dibilang temen masa kaya gini</h3>
+              <p>biar orang lain bingung mau nyebut hubungan kita apa</p>
+            </div>
+            <div class="flip-back">
+              <span class="flip-hint">Ketuk lagi ↻</span>
+              <p class="quote-text handwriting" style="font-size: 1.6rem; color: #061A10; margin-bottom: 0.5rem;">"Heh temenan mana yg nyender sama gandengan kocakkk"</p>
+              <p class="quote-sub" style="font-size: 0.95rem; color: #0c2e20;">— Seseorang yang ngakunya cuma temen kecil</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KUIS MEMORI (SEBAGAI KUNCI TAHAP 3) -->
+      <section class="section">
+        <div class="section-header">
+          <h2>🧩 Tes Ingatan Dulu</h2>
+          <span class="step-counter" id="quiz-score-badge">Skor: 0/3</span>
+        </div>
+        <p class="section-desc">Jawab semua pertanyaan kuis di bawah ini dengan benar untuk membuka Pesan & Hadiah rahasia!</p>
+        
+        <div class="quiz-box" id="quiz-container">
+          <p class="quiz-question" id="quiz-q-text">Memuat pertanyaan...</p>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+          <button id="next-quiz-btn" class="btn-secondary hidden" onclick="nextQuestion()">Pertanyaan Berikutnya →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAHAP 3: SURAT & HADIAH (AWALNYA TERKUNCI) -->
+    <div id="stage-3-zone" class="locked-zone is-locked" style="margin-top: 3rem;">
+      <div class="lock-notice">🔒 Selesaikan Kuis di atas sampai selesai untuk membuka Pesan & Hadiah!</div>
+
+      <!-- AMPLOP SURAT DIGITAL -->
+      <section class="section" style="margin-top: 0;">
+        <h2>✉️ Pesan Buat Kamu</h2>
+        <div class="envelope-wrapper">
+          <div class="envelope-closed" id="envelope-closed" onclick="openEnvelope()">
+            <div class="envelope-flap"></div>
+            <p class="envelope-label">Klik untuk membuka surat ucapan 💌</p>
+          </div>
+          
+          <div class="letter-paper hidden" id="letter-paper">
+            <h3>happy birthday, opaalll 🤍</h3>
+            <p>
+              selamat bertambah usia yaa. di umur kamu yang sekarang, aku harap bakal ada lebih banyak hal baik yang dateng, lebih banyak kebahagiaan yang bisa kamu rasain, dan semoga segala sesuatu yang lagi kamu perjuangin bisa nemu jalannya masing masing.
+            </p>
+            <p>
+              aku harap kamu selalu dikasi kesehatan, dikelilingi orang orang baik, dan punya cukup alasan buat tetep senyum bahkan di hari hari yang mungkin terasa berat. jangan terlalu keras sama diri sendiri yaa. kamu juga berhak istirahat, berhak ngerasa cape, berhak juga nikmatin hal hal kecil yang bikin kamu bahagia.
+            </p>
+            <p>
+              oh iya, aku juga mau bilang kalo aku seneng banget kita bisa ketemu lagi setelah sekian lama. lucu ya, dulu perna jadi bagian dari masa kecil satu sama lain, sempet asing lumayan lama, sampai akhirnya bisa saling kenal lagi di waktu yang gaperna kita duga. mungkin kita uda banyak berubah, tapi aku bersyukur masi punya kesempatan buat mengenal kamu sekali lagi.
+            </p>
+            <p>
+              makasii yaa uda hadir dan menjadi bagian dari cerita cerita kecil belakangan ini. semoga di tahun tahun kedepan masi ada banyak cerita yang bisa kita bagi, banyak hal random yang bisa kita ketawain, dan banyak momen baik yang bisa kita kenang.
+            </p>
+            <p>
+              semoga dunia memperlakukan kamu dengan baik, semoga hal hal yang kamu semogakan satu per satu bisa jadi kenyataan, dan semoga kamu gaperna ngerasa sendirian dalam menjalani semuanya.
+            </p>
+            <p>
+              once again, happy birthday, babe. tetep jadi diri kamu sendiri ya, tetep jadi orang yang menyenangkan dengan segala jahil dan nyebelinnya WKWKWK. i'm wishing you nothing but the best. take care of yourself, always. 🤍
+            </p>
+            <p class="letter-sign">
+              Dari teman kecilmu yang sekarang selalu ada di sampingmu. hehe i love you melon 🍈
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GACHA HADIAH & KLAIM WHATSAPP -->
+      <section class="section">
+        <h2>🎁 Pilih Kartu Hadiahmu</h2>
+        <p class="section-desc">Kamu bisa intip dulu isi tiap kartunya, lalu klik <strong>Pilih Hadiah Ini</strong> di satu kartu yang paling kamu mau!</p>
+        
+        <div class="gift-grid" id="gift-cards-container"></div>
+
+        <div id="voucher-result" class="voucher-result hidden">
+          <span class="voucher-tag">🎟️ VOUCHER RESMI ULANG TAHUN</span>
+          <h3 id="voucher-title">Judul Hadiah</h3>
+          <p id="voucher-desc">Deskripsi hadiah akan muncul di sini.</p>
+          <button class="btn-wa" onclick="sendToWhatsApp()">
+            💬 Kirim Klaim ke WhatsApp Aku
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Dari awasauruss yang imoet 🥰 • Khusus buat kamu 🍈
+    </footer>
+  </main>
+
+  <audio id="bg-audio" loop>
+    <source src="Biru.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="confetti-canvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
